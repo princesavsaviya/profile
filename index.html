@@ -558,7 +558,7 @@ svg.viz-tall{display:none}
   <div class="hero">
     <div>
       <div class="hero-tag">
-        <a class="pill live" href="#tethrlink"><b></b> TethrLink 2.0.0 just shipped</a>
+        <a class="pill live" href="#tethrlink"><b></b> TethrLink: 1,000+ downloads</a>
       </div>
       <h1 class="hero-name">Prince <em>Savsaviya</em></h1>
       <p class="hero-line">I work where simulation meets systems.</p>
@@ -695,9 +695,9 @@ svg.viz-tall{display:none}
   </div>
 
   <div class="stats reveal" style="margin-bottom:26px">
-    <div class="stat acc"><b>2.0.0</b><span>current release</span></div>
+    <div class="stat acc"><b>2.0.2</b><span>current release</span></div>
     <div class="stat"><b class="num">196 fps</b><span>NVENC encode @ 1080p</span></div>
-    <div class="stat"><b class="num">1730×1080</b><span>derived capture size</span></div>
+    <div class="stat"><b class="num">1,000+</b><span>release downloads</span></div>
     <div class="stat"><b>GPL v3</b><span>Snap &amp; .deb</span></div>
   </div>
 
@@ -782,34 +782,35 @@ svg.viz-tall{display:none}
     <article class="card lift reveal">
       <div class="work-head">
         <div>
-          <h3>Wildfire-Twin: streaming geospatial digital twin</h3>
-          <div class="work-meta">Kafka · Spark Structured Streaming · Apache Sedona</div>
+          <h3>Wildfire-Twin: wildfire spread digital twin</h3>
+          <div class="work-meta">Team of 4 · Kafka · Spark · Apache Sedona · TypeScript</div>
         </div>
         <div class="work-links">
-          <a class="mini" href="https://github.com/princesavsaviya/wild-fire-twin" target="_blank" rel="noopener">
+          <a class="mini key" href="https://rahulchalla.com/wild-fire-twin/" target="_blank" rel="noopener">Live demo</a>
+          <a class="mini" href="https://github.com/rahul-challa/wild-fire-twin" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
             Source
           </a>
         </div>
       </div>
       <div class="flow">
-        <span>IoT sensors</span><i>→</i><span class="hi">Kafka</span><i>→</i><span>Spark Structured Streaming</span>
+        <span>NASA FIRMS detections</span><i>→</i><span class="hi">Kafka</span><i>→</i><span>Spark Structured Streaming</span>
         <i>→</i><span>Sedona spatial join</span><i>→</i><span>H3 res-7</span><i>→</i><span class="out">DuckDB sink</span>
       </div>
       <p>
-        Real-time fire-risk joins against <strong>11.5M building footprints</strong>, indexed with H3
-        at resolution 7 and landed in a DuckDB analytical sink that keeps the dashboard stable at
-        statewide zoom.
+        We built real-time fire-risk joins against <strong>11.5M building footprints</strong>, then
+        shipped a public web version that checks wind-driven spread against about 31,700 hospitals,
+        schools and fire stations every 30 minutes.
       </p>
       <div class="hard">
         <span class="lbl">The hard part</span>
         <p>
           The spatial join was the bottleneck, and it wasn't the algorithm: it was the boundary.
-          Moving the join onto native Sedona Java expressions instead of crossing into Python per row
-          cut <strong>P95 latency by 91%</strong>, from 215s to 18.65s.
+          Our team moved the join onto native Sedona Java expressions instead of crossing into Python per row,
+          which cut <strong>P95 latency by 91%</strong>, from 215s to 18.65s.
         </p>
       </div>
-      <div class="tech"><span>Kafka</span><span>PySpark</span><span>Apache Sedona</span><span>DuckDB</span><span>H3</span><span>Streamlit</span></div>
+      <div class="tech"><span>Kafka</span><span>PySpark</span><span>Apache Sedona</span><span>TypeScript</span><span>MapLibre</span><span>GitHub Actions</span></div>
     </article>
 
     <!-- Load balancer -->
@@ -893,11 +894,11 @@ svg.viz-tall{display:none}
       <div class="flow">
         <span class="hi">Navier–Stokes (ALE)</span><i>⇄</i><span class="hi">nonlinear solid</span>
         <i>→</i><span>Dirichlet–Neumann + Aitken</span><i>→</i><span>ALE mesh motion</span>
-        <i>→</i><span class="out">&lt;0.5% vs Turek–Hron</span>
+        <i>→</i><span class="out">&lt;0.1% drag error vs Turek–Hron</span>
       </div>
       <p>
         A modular pipeline coupling an ALE Navier–Stokes fluid solver, nonlinear solid mechanics and
-        mesh motion, validated across <strong>9 benchmarks</strong> (CFD1–3, CSM1–3, FSI1–3) over six
+        mesh motion, validated across <strong>8 benchmarks</strong> (CFD1–3, CSM1–3, FSI1, FSI2) over six
         refinement levels, with configuration-driven runs and checkpoint restart.
       </p>
       <div class="hard">
@@ -973,8 +974,8 @@ svg.viz-tall{display:none}
           reports: the same quantities, the same meshes, published numbers to disagree with.
         </p>
         <div class="stats">
-          <div class="stat"><b class="num">9</b><span>benchmarks validated</span></div>
-          <div class="stat"><b class="num">&lt;0.5%</b><span>error vs reference</span></div>
+          <div class="stat"><b class="num">8</b><span>benchmarks validated</span></div>
+          <div class="stat"><b class="num">&lt;0.1%</b><span>drag error vs reference</span></div>
           <div class="stat"><b class="num">L0–L5</b><span>refinement levels</span></div>
         </div>
       </div>
@@ -993,11 +994,25 @@ svg.viz-tall{display:none}
 
   <div class="reveal">
     <div class="tl-item">
+      <div class="tl-when"><b>Sep 2026 – Dec 2026</b>Remote</div>
+      <div class="tl-body">
+        <h3>Software Engineering &amp; Edge AI Intern</h3>
+        <div class="tl-org">Dhi Technologies, Inc. · Python, SQLite FTS5, ONNX Runtime</div>
+        <ul>
+          <li>Built an offline hybrid search tool over 168 references, raising <strong>MRR@10 from 0.73 to 0.88</strong> over BM25 alone on a 28-query hand-labelled set.</li>
+          <li>Wrote a Python BibTeX CLI that merged 295 entries into 186 unique records and raised DOI coverage from 27% to 72%.</li>
+          <li>Fixed false-offline camera readings caused by an ffprobe 6.1 flag removal, with a version-aware fallback.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
       <div class="tl-when"><b>Mar 2026 – Present</b>Open source</div>
       <div class="tl-body">
-        <h3>Author &amp; maintainer: TethrLink</h3>
+        <h3>Developer &amp; maintainer: TethrLink</h3>
         <div class="tl-org">GPL v3 · Python, GStreamer, PipeWire, Wayland/D-Bus, GTK4, Kotlin</div>
         <ul>
+          <li>Grew TethrLink to <strong>1,000+ release downloads</strong> and 16 GitHub stars across 4 tagged releases.</li>
           <li>Shipped <strong>2.0.0</strong>, adding touch: pointer, click, right-click and two-finger scroll injected through GNOME's <code>RemoteDesktop</code> API, which scopes input to the virtual display at the platform level. Coordinates travel normalised to [0,1] with <code>type/length/payload</code> framing, so an unrecognised message is skippable rather than desynchronising an older peer.</li>
           <li>Built the capture path on Mutter's ScreenCast D-Bus API and PipeWire to create a <strong>true virtual monitor rather than a mirror</strong>, deriving capture geometry from the tablet's own height and aspect ratio so the shared edge is fully crossable in GNOME and the image is never stretched.</li>
           <li>Negotiated the H.264 encoder at runtime, hardware first, accepting a candidate only after it genuinely encodes a frame at the real capture size, then cached the winner against a fingerprint of the GStreamer install, cutting startup from ~2.06s cold to ~0.44s warm and re-probing automatically after a driver upgrade.</li>
@@ -1014,7 +1029,7 @@ svg.viz-tall{display:none}
         <div class="tl-org">University of California, Riverside</div>
         <ul>
           <li>Engineered a modular fluid–structure interaction pipeline coupling Navier–Stokes fluid, nonlinear solid mechanics and ALE mesh-motion solvers using <strong>FEniCSx, PETSc and MPI</strong>.</li>
-          <li>Validated 9 standalone benchmarks (CFD1–3, CSM1–3) to <strong>&lt;0.5% error</strong> against published references on refined meshes across six refinement levels (L0–L5).</li>
+          <li>Validated 8 multiphysics benchmarks (CFD1–3, CSM1–3, FSI1, FSI2) to <strong>&lt;0.1% drag error</strong> against Turek–Hron references on finest meshes across six refinement levels (L0–L5).</li>
           <li>Integrated strong Dirichlet–Neumann coupling with Aitken relaxation and adaptive time stepping, reproducing stable FSI1/FSI2 oscillatory behaviour.</li>
           <li>Automated a configuration-driven reproducibility framework with mesh refinement and checkpoint-based restart.</li>
         </ul>
@@ -1095,7 +1110,7 @@ svg.viz-tall{display:none}
       <div class="chips">
         <span class="chip k">Kafka</span><span class="chip k">PySpark</span><span class="chip k">Apache Sedona</span>
         <span class="chip k">DuckDB</span><span class="chip">FastAPI</span><span class="chip">Django</span>
-        <span class="chip">REST APIs</span><span class="chip">FAISS</span><span class="chip">Elasticsearch</span>
+        <span class="chip">REST APIs</span><span class="chip">FAISS</span><span class="chip">SQLite FTS5</span><span class="chip">ONNX Runtime</span><span class="chip">Elasticsearch</span>
         <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">H3</span>
       </div>
     </div>
